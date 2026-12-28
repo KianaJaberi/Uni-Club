@@ -1,0 +1,12 @@
+# Core framework
+Django==6.1.4
+djangorestframework==3.18.3
+
+# Environment configuration
+django-environ==0.14.0
+
+# PostgreSQL driver
+psycopg[binary]==3.3.11
+
+# WSGI server
+gunicorn==27.0.1
