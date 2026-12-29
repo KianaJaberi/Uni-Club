@@ -5,6 +5,9 @@ djangorestframework==3.18.3
 # Environment configuration
 django-environ==0.14.0
 
+# Image fields
+Pillow==13.0.0
+
 # PostgreSQL driver
 psycopg[binary]==3.3.11
 
