@@ -7,3 +7,6 @@ testpaths = ["apps"]
 line-length = 88
 target-version = "py314"
 extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+ignore = ["RUF012"]
