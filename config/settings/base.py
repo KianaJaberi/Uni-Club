@@ -26,6 +26,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.accounts",
     "apps.associations",
+    "apps.association_member",
     "apps.events",
     "apps.registrations",
     "apps.reports",
@@ -68,6 +69,8 @@ DATABASES = {
         default="postgres://postgres:postgres@localhost:5432/uni_club",
     ),
 }
+
+AUTH_USER_MODEL = "accounts.User"
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
