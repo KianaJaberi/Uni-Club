@@ -1,5 +1,3 @@
-"""Development overrides."""
-
 from .base import *
 
 DEBUG = True
