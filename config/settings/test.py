@@ -1,5 +1,3 @@
-"""Test-specific settings."""
-
 from .base import *
 
 DEBUG = False
