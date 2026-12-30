@@ -1,17 +1,4 @@
 #!/usr/bin/env python3
-"""Bootstrap and run the Uni-Club dev environment without make or Docker.
-
-Requires a running PostgreSQL server (local or reachable via DATABASE_URL).
-
-Usage:
-    python scripts/setup_dev.py                  # full setup, then runserver
-    python scripts/setup_dev.py --setup-only     # setup without starting the server
-    python scripts/setup_dev.py --skip-install   # reuse existing packages
-
-The configured PostgreSQL database is created if it does not already exist,
-then Django migrations are applied before starting the development server.
-"""
-
 import argparse
 import os
 import subprocess
