@@ -1,5 +1,3 @@
-"""Production overrides."""
-
 from .base import *
 
 DEBUG = False
