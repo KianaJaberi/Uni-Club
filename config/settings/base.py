@@ -1,5 +1,3 @@
-"""Shared settings for all environments."""
-
 from pathlib import Path
 
 import environ
