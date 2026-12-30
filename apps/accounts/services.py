@@ -1,3 +1,4 @@
+from django.contrib.auth.hashers import make_password
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
@@ -23,7 +24,11 @@ def _validate_user(user):
 
 def create_user(**fields):
     validate_field_names(User, fields)
+    password = fields.pop("password", None)
+    if not password:
+        raise ValidationError({"password": "This field cannot be blank."})
     user = apply_fields(User(), fields)
+    user.set_password(password)
     _validate_user(user)
     user.save()
     return user
@@ -31,6 +36,10 @@ def create_user(**fields):
 
 def update_user(user, **fields):
     validate_field_names(User, fields)
+    if "password" in fields:
+        if not fields["password"]:
+            raise ValidationError({"password": "This field cannot be blank."})
+        fields["password"] = make_password(fields["password"])
     validate_update(user, fields, extra_validator=_validate_user)
     user.save(update_fields=list(fields))
     return user
@@ -41,6 +50,8 @@ def delete_user(user):
 
 
 def update_user_rows(queryset, **fields):
+    if "password" in fields:
+        raise ValidationError({"password": "Use update_user() to change passwords."})
     rows, cleaned_fields = prepare_bulk_update(queryset, User, fields)
     for row in rows:
         if row.email and selectors.is_email_taken(row.email, exclude_pk=row.pk):

@@ -18,13 +18,21 @@ def test_user_crud():
         password="plain-value",
     )
     assert User.objects.filter(pk=user.pk).exists()
-    assert user.password == "plain-value"
+    assert user.password != "plain-value"
+    assert user.check_password("plain-value")
 
-    services.update_user(user, first_name="Ada", is_staff=True)
+    services.update_user(user, first_name="Ada", is_staff=True, password="NewPass123!")
     user.refresh_from_db()
     assert user.first_name == "Ada"
     assert user.is_staff
     assert user.username == "newuser"
+    assert user.password != "NewPass123!"
+    assert user.check_password("NewPass123!")
+
+    with pytest.raises(ValidationError):
+        services.update_user(user, password="")
+    user.refresh_from_db()
+    assert user.check_password("NewPass123!")
 
     deleted, _ = services.delete_user(user)
     assert deleted == 1
@@ -217,6 +225,10 @@ def test_user_bulk_update_validates_rows(user):
         services.update_user_rows(
             User.objects.filter(pk=user.pk), email="OTHER@EXAMPLE.COM"
         )
+
+    with pytest.raises(ValidationError):
+        services.update_user_rows(User.objects.all(), password="NewPass123!")
+    assert user.check_password("TestPass123!")
 
 
 def test_delete_user_rows_rejects_wrong_model(user):
